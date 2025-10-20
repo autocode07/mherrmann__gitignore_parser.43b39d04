@@ -95,12 +95,12 @@ def rule_from_pattern(pattern, base_path=None, source=None):
 	striptrailingspaces = True
 	while i > 1 and pattern[i] == ' ':
 		if pattern[i-1] == '\\':
+			if striptrailingspaces:
+				pattern = pattern[:i]
+		else:
 			pattern = pattern[:i-1] + pattern[i:]
 			i = i - 1
 			striptrailingspaces = False
-		else:
-			if striptrailingspaces:
-				pattern = pattern[:i]
 		i = i - 1
 	regex = fnmatch_pathname_to_regex(pattern, directory_only)
 	if anchored:
@@ -148,59 +148,9 @@ class IgnoreRule(collections.namedtuple('IgnoreRule_', IGNORE_RULE_FIELDS)):
 # Frustratingly, python's fnmatch doesn't provide the FNM_PATHNAME
 # option that .gitignore's behavior depends on.
 def fnmatch_pathname_to_regex(pattern, directory_only: bool):
-	"""
+    """
 	Implements fnmatch style-behavior, as though with FNM_PATHNAME flagged;
 	the path separator will not match shell-style '*' and '.' wildcards.
 	"""
-	i, n = 0, len(pattern)
-	
-	seps = [re.escape(os.sep)]
-	if os.altsep is not None:
-		seps.append(re.escape(os.altsep))
-	seps_group = '[' + '|'.join(seps) + ']'
-	nonsep = r'[^{}]'.format('|'.join(seps))
-
-	res = []
-	while i < n:
-		c = pattern[i]
-		i += 1
-		if c == '*':
-			try:
-				if pattern[i] == '*':
-					i += 1
-					res.append('.*')
-					if pattern[i] == '/':
-						i += 1
-						res.append(''.join([seps_group, '?']))
-				else:
-					res.append(''.join([nonsep, '*']))
-			except IndexError:
-				res.append(''.join([nonsep, '*']))
-		elif c == '?':
-			res.append(nonsep)
-		elif c == '/':
-			res.append(seps_group)
-		elif c == '[':
-			j = i
-			if j < n and pattern[j] == '!':
-				j += 1
-			if j < n and pattern[j] == ']':
-				j += 1
-			while j < n and pattern[j] != ']':
-				j += 1
-			if j >= n:
-				res.append('\\[')
-			else:
-				stuff = pattern[i:j].replace('\\', '\\\\')
-				i = j + 1
-				if stuff[0] == '!':
-					stuff = ''.join(['^', stuff[1:]])
-				elif stuff[0] == '^':
-					stuff = ''.join('\\' + stuff)
-				res.append('[{}]'.format(stuff))
-		else:
-			res.append(re.escape(c))
-	res.insert(0, '(?ms)')
-	if not directory_only:
-		res.append('$')
-	return ''.join(res)
+    """TODO: Implement this function"""
+    pass
