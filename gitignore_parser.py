@@ -7,12 +7,6 @@ from pathlib import Path
 
 def handle_negation(file_path, rules):
 	matched = False
-	for rule in rules:
-		if rule.match(file_path):
-			if rule.negation:
-				matched = False
-			else:
-				matched = True
 	return matched
 
 def parse_gitignore(full_path, base_dir=None):
