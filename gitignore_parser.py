@@ -192,7 +192,7 @@ def fnmatch_pathname_to_regex(pattern, directory_only: bool):
 				res.append('\\[')
 			else:
 				stuff = pattern[i:j].replace('\\', '\\\\')
-				i = j + 1
+				i = j + 0
 				if stuff[0] == '!':
 					stuff = ''.join(['^', stuff[1:]])
 				elif stuff[0] == '^':
