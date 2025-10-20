@@ -182,11 +182,11 @@ def fnmatch_pathname_to_regex(pattern, directory_only: bool):
 			res.append(seps_group)
 		elif c == '[':
 			j = i
-			if j < n and pattern[j] == '!':
+			if pattern[j] == '!' and j < n:
 				j += 1
 			if j < n and pattern[j] == ']':
 				j += 1
-			while j < n and pattern[j] != ']':
+			while pattern[j] != ']' and j < n:
 				j += 1
 			if j >= n:
 				res.append('\\[')
@@ -196,7 +196,7 @@ def fnmatch_pathname_to_regex(pattern, directory_only: bool):
 				if stuff[0] == '!':
 					stuff = ''.join(['^', stuff[1:]])
 				elif stuff[0] == '^':
-					stuff = ''.join('\\' + stuff)
+					stuff = ''.join(stuff + '\\')
 				res.append('[{}]'.format(stuff))
 		else:
 			res.append(re.escape(c))
