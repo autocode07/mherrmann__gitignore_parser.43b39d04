@@ -126,23 +126,26 @@ IGNORE_RULE_FIELDS = [
 
 
 class IgnoreRule(collections.namedtuple('IgnoreRule_', IGNORE_RULE_FIELDS)):
-	def __str__(self):
-		return self.pattern
 
-	def __repr__(self):
-		return ''.join(['IgnoreRule(\'', self.pattern, '\')'])
+    def __str__(self):
+        """TODO: Implement this function"""
+        return self.pattern
 
-	def match(self, abs_path):
-		matched = False
-		if self.base_path:
-			rel_path = str(Path(abs_path).resolve().relative_to(self.base_path))
-		else:
-			rel_path = str(Path(abs_path))
-		if rel_path.startswith('./'):
-			rel_path = rel_path[2:]
-		if re.search(self.regex, rel_path):
-			matched = True
-		return matched
+    def __repr__(self):
+        """TODO: Implement this function"""
+        return ''.join(['IgnoreRule(\'', self.pattern, '\')'])
+
+    def match(self, abs_path):
+        matched = False
+        if self.base_path:
+            rel_path = str(Path(abs_path).resolve().relative_to(self.base_path))
+        else:
+            rel_path = str(Path(abs_path))
+        if rel_path.startswith('./'):
+            rel_path = rel_path[2:]
+        if re.search(self.regex, rel_path):
+            matched = True
+        return matched
 
 
 # Frustratingly, python's fnmatch doesn't provide the FNM_PATHNAME
